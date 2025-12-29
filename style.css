@@ -1,0 +1,312 @@
+body { background: rgb(87, 129, 135) !important; }
+
+:root{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --shadow: 0 8px 20px rgba(17,24,39,.06);
+  --radius: 14px;
+
+  --green-bg: #e9f7ef;
+  --green-text: #166534;
+  --red-bg: #fde8e8;
+  --red-text: #9b1c1c;
+  --panel-height: 72vh;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+}
+
+header{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(246,247,251,.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 22px;
+}
+
+header h1{
+  margin: 0 0 12px;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+
+#filtros{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#filtros button{
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: transform .05s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+#filtros button:hover{
+  box-shadow: 0 8px 18px rgba(17,24,39,.08);
+  border-color: #d1d5db;
+}
+
+#filtros button:active{
+  transform: translateY(1px);
+}
+
+.layout{
+  display: grid;
+  grid-template-columns: 260px 1fr 360px;
+  gap: 16px;
+  padding: 18px 22px;
+  align-items: start;
+}
+
+/* Panel “card” para columnas */
+.panel-partidos,
+#propuestas,
+#detalle{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.panel-partidos{
+  display: grid;
+  grid-template-rows: 44px 1fr 44px;
+  gap: 10px;
+  height: 72vh;
+  min-height: 0;
+  padding: 12px;
+}
+
+.lista-partidos{
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 4px; /* para que no tape el scroll */
+}
+
+
+.scroll-btn{
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--border);
+  background: #f9fafb;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  transition: background .2s ease, transform .05s ease;
+}
+
+.scroll-btn:hover{ background: #f3f4f6; }
+.scroll-btn:active{ transform: translateY(1px); }
+
+/* Botones de partidos */
+.partido-btn{
+  width: 100%;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .05s ease;
+}
+
+.partido-btn:hover{
+  border-color: #d1d5db;
+  box-shadow: 0 10px 22px rgba(17,24,39,.08);
+}
+
+.partido-btn:active{
+  transform: translateY(1px);
+}
+
+.partido-logo{
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.partido-btn span{
+  text-align: left;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+/* Columna de propuestas */
+#propuestas{
+  padding: 12px;
+}
+
+.propuesta{
+  border: 1px solid var(--border);
+  background: #ffffff;
+  padding: 12px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .05s ease;
+}
+
+.propuesta:hover{
+  border-color: #d1d5db;
+  box-shadow: 0 10px 22px rgba(17,24,39,.08);
+}
+
+.propuesta strong{
+  font-size: 14px;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.propuesta p{
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* Badge */
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.Concreta{
+  background: var(--green-bg);
+  color: var(--green-text);
+  border-color: #b7e4c7;
+}
+
+.Promesa{
+  background: var(--red-bg);
+  color: var(--red-text);
+  border-color: #f8b4b4;
+}
+
+/* Detalle */
+#detalle{
+  padding: 14px;
+}
+
+#detalle h3{
+  margin: 4px 0 12px;
+  font-size: 18px;
+}
+
+#explicacion{
+  margin: 0 0 14px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+#detalle p{
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+#detalle strong{
+  color: var(--text);
+}
+
+/* Footer resumen */
+footer{
+  margin: 0 22px 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+
+footer h3{
+  margin: 0 0 10px;
+}
+
+#resumen{
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Responsive simple */
+@media (max-width: 1100px){
+  .layout{
+    grid-template-columns: 1fr;
+  }
+  .panel-partidos, #propuestas, #detalle{
+    min-height: auto;
+    height: auto;
+  }
+}
+.subtitulo{
+  margin: -4px 0 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Panel “card” para columnas */
+.panel-partidos,
+#propuestas,
+#detalle{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+/* === ALTURA FIJA Y SCROLL INTERNO (CLAVE) === */
+.panel-partidos,
+#propuestas,
+#detalle{
+  height: var(--panel-height);
+  min-height: 0;
+}
+
+/* Scroll solo dentro del contenido */
+#propuestas{
+  overflow-y: auto;
+}
+
+#detalle{
+  overflow-y: auto;
+}
+/* === FILTRO ACTIVO === */
+#filtros button.activo{
+  background: #2563eb;       /* azul confiable */
+  color: white;
+  border-color: #2563eb;
+  box-shadow: 0 6px 14px rgba(37,99,235,.35);
+}
