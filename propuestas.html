@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Comprender propuestas políticas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Comprender propuestas políticas</h1>
+    <p class="subtitulo">Información referencial para comprender propuestas. Verifica siempre fuentes oficiales.</p>
+
+  <!-- RF-8 Filtro por temas -->
+  <div id="filtros">
+    <button data-tema="Todos">Todos</button>
+    <button data-tem a="Economía">Economía</button>
+    <button data-tema="Salud">Salud</button>
+    <button data-tema="Educación">Educación</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- Selección por logo -->
+  <aside class="panel-partidos">
+  <button id="scroll-up" class="scroll-btn" aria-label="Subir partidos">▲</button>
+
+  <div id="partidos" class="lista-partidos"></div>
+
+  <button id="scroll-down" class="scroll-btn" aria-label="Bajar partidos">▼</button>
+</aside>
+
+
+  <!-- Propuestas -->
+  <section id="propuestas"></section>
+
+  <!-- Detalle / explicación -->
+  <section id="detalle">
+    <h3>Detalle de propuesta</h3>
+    <p id="explicacion"></p>
+    <p><strong>Problema:</strong> <span id="problema"></span></p>
+  </section>
+
+</main>
+
+<footer>
+  <!-- RF-11 Resumen -->
+  <h3>Resumen</h3>
+  <div id="resumen"></div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

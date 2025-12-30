@@ -1,56 +1,74 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Comprender propuestas políticas</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inicio | VotoClaro</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
 
-<header>
-  <h1>Comprender propuestas políticas</h1>
-    <p class="subtitulo">Información referencial para comprender propuestas. Verifica siempre fuentes oficiales.</p>
+<body class="home-body">
 
-  <!-- RF-8 Filtro por temas -->
-  <div id="filtros">
-    <button data-tema="Todos">Todos</button>
-    <button data-tema="Economía">Economía</button>
-    <button data-tema="Salud">Salud</button>
-    <button data-tema="Educación">Educación</button>
-  </div>
-</header>
+  <main class="home-wrap">
+    <section class="home-card">
 
-<main class="layout">
+      <header class="home-header">
+        <div>
+          <h1>VotoClaro</h1>
+          <p class="home-subtitle">
+            Información referencial para comprender propuestas. Verifica siempre fuentes oficiales.
+          </p>
+        </div>
 
-  <!-- Selección por logo -->
-  <aside class="panel-partidos">
-  <button id="scroll-up" class="scroll-btn" aria-label="Subir partidos">▲</button>
+        <a class="home-cta" href="propuestas.html">Ver propuestas</a>
+      </header>
 
-  <div id="partidos" class="lista-partidos"></div>
+      <div class="home-content">
 
-  <button id="scroll-down" class="scroll-btn" aria-label="Bajar partidos">▼</button>
-</aside>
+        <!-- Izquierda: Mapa -->
+        <div class="home-map">
+          <img src="assets/peru-map.png" alt="Mapa del Perú" />
+          <p class="home-hint">Mapa referencial · Perú</p>
+        </div>
 
+        <!-- Derecha: Temas -->
+        <aside class="home-themes">
+          <div class="theme">
+            <div class="theme-top">
+              <h3>Salud</h3>
+              <span class="theme-pct">62%</span>
+            </div>
+            <p>Acceso a atención, medicamentos y cobertura en regiones.</p>
+          </div>
 
-  <!-- Propuestas -->
-  <section id="propuestas"></section>
+          <div class="theme">
+            <div class="theme-top">
+              <h3>Economía</h3>
+              <span class="theme-pct">58%</span>
+            </div>
+            <p>Empleo, precios y apoyo a MYPES para crecer y formalizarse.</p>
+          </div>
 
-  <!-- Detalle / explicación -->
-  <section id="detalle">
-    <h3>Detalle de propuesta</h3>
-    <p id="explicacion"></p>
-    <p><strong>Problema:</strong> <span id="problema"></span></p>
-  </section>
+          <div class="theme">
+            <div class="theme-top">
+              <h3>Educación</h3>
+              <span class="theme-pct">55%</span>
+            </div>
+            <p>Calidad educativa, infraestructura y acceso a becas.</p>
+          </div>
 
-</main>
+          <div class="theme">
+            <div class="theme-top">
+              <h3>Seguridad</h3>
+              <span class="theme-pct">71%</span>
+            </div>
+            <p>Prevención del delito, patrullaje y respuesta rápida.</p>
+          </div>
+        </aside>
 
-<footer>
-  <!-- RF-11 Resumen -->
-  <h3>Resumen</h3>
-  <div id="resumen"></div>
-</footer>
+      </div>
+    </section>
+  </main>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
 </body>
 </html>
